@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "kudamono_coupon_draws";
-const MAX_DRAWS = 5;
+const MAX_DRAWS = 3;
 const WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const WIN_PROBABILITY = 0.2; // 20%
+const WIN_PROBABILITY = 0.3; // 30%
 
 type DrawResult =
   | { status: "idle" }
@@ -153,7 +153,7 @@ export default function CouponDraw() {
               試試手氣，抽取 9 折旬果優惠券
             </h2>
             <p className="mt-2 text-xs tracking-[0.08em] text-[#6e675d]">
-              中獎機率 20%・每 10 分鐘限抽 {MAX_DRAWS} 次
+              中獎機率 30%・每 10 分鐘限抽 3 次
               {mounted && (
                 <span className="ml-3 border-l border-[#d8d1c5] pl-3 text-[#252320]">
                   剩餘 {remaining} / {MAX_DRAWS} 次
@@ -205,7 +205,7 @@ export default function CouponDraw() {
               果物誌 9 折抽獎
             </h3>
             <p className="mt-2 text-xs leading-[1.8] tracking-[0.06em] text-[#6e675d]">
-              每次抽獎有 20% 機率獲得全館台灣旬果 9 折優惠券。
+              每次抽獎有 30% 機率獲得全館台灣旬果 9 折優惠券。
               <br />
               每 10 分鐘內最多可抽獎 {MAX_DRAWS} 次。
             </p>
@@ -263,7 +263,7 @@ export default function CouponDraw() {
                   <p className="mt-1 text-xs text-[#6e675d]">
                     {remaining > 0
                       ? `本時段還有 ${remaining} 次機會，再試試看吧！`
-                      : `已達 ${MAX_DRAWS} 次上限，請於 ${formatCountdown(nextUnlockMs)} 後再來。`}
+                      : `已達 3 次上限，請於 ${formatCountdown(nextUnlockMs)} 後再來。`}
                   </p>
                 </div>
               )}
